@@ -24,6 +24,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#journey">Journey</a></li>
       <li><a href="#resume">Resume</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -33,6 +34,8 @@
   <header class="hero" id="top">
     <canvas class="stars" id="stars" aria-hidden="true"></canvas>
     <div class="grain" aria-hidden="true"></div>
+
+    <a class="new-pill" href="#twitch-pulse"><span class="new-tag">NEW</span> Twitch Pulse: a real-time streaming pipeline <span aria-hidden="true">→</span></a>
 
     <svg class="logo" viewBox="0 0 1000 600" role="img" aria-labelledby="logoTitle">
       <title id="logoTitle">Jeff Su — Data Engineer</title>
@@ -138,7 +141,7 @@
       <div class="stats">
         <div class="card stat"><span class="num" data-count="10">10</span><span class="label">programming languages</span></div>
         <div class="card stat"><span class="num" data-count="4">4</span><span class="label">databases used</span></div>
-        <div class="card stat"><span class="num" data-count="2">2</span><span class="label">team apps shipped</span></div>
+        <div class="card stat"><span class="num" data-count="3">3</span><span class="label">projects shipped</span></div>
         <div class="card stat"><span class="num" data-count="7" data-suffix="+">7+</span><span class="label">years of work experience</span></div>
       </div>
     </section>
@@ -153,7 +156,7 @@
         </div>
         <div class="card skill-group">
           <h3>Data &amp; Big Data</h3>
-          <ul class="badges"><li>Apache Spark</li><li>NumPy</li><li>Data Warehousing</li><li>ETL</li><li>Data Streaming</li></ul>
+          <ul class="badges"><li>Apache Kafka</li><li>dbt</li><li>Apache Spark</li><li>Data Streaming</li><li>Data Warehousing</li><li>ETL</li><li>NumPy</li><li>Streamlit</li></ul>
         </div>
         <div class="card skill-group">
           <h3>Databases</h3>
@@ -165,7 +168,7 @@
         </div>
         <div class="card skill-group">
           <h3>Tools &amp; Cloud</h3>
-          <ul class="badges"><li>Git/GitHub</li><li>GCP</li><li>VS Code</li><li>IntelliJ</li><li>Android Studio</li><li>Visual Studio</li></ul>
+          <ul class="badges"><li>Docker</li><li>GitHub Actions</li><li>Git/GitHub</li><li>GCP</li><li>VS Code</li><li>IntelliJ</li><li>Android Studio</li><li>Visual Studio</li></ul>
         </div>
       </div>
     </section>
@@ -173,16 +176,98 @@
     <!-- PROJECTS -->
     <section id="projects" class="section reveal">
       <h2 class="section-title"><span>✦</span> Projects</h2>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="data" aria-pressed="false">Data Engineering</button>
+        <button type="button" class="filter" data-filter="fullstack" aria-pressed="false">Full-stack</button>
+        <button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
+      </div>
+
       <div class="projects">
 
-        <article class="card project">
+        <!-- FEATURED: Twitch Pulse -->
+        <article class="card project featured" id="twitch-pulse" data-cat="data">
+          <div class="pipeline-viz" aria-hidden="true">
+            <!-- wide screens: left to right -->
+            <svg class="viz-h" viewBox="0 0 1000 200">
+              <defs>
+                <path id="flowH" d="M70,90 H930"/>
+                <filter id="vizGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <use href="#flowH" class="viz-line"/>
+              <g class="viz-packets" filter="url(#vizGlow)">
+                <circle r="6"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#flowH"/></animateMotion></circle>
+                <circle r="5"><animateMotion dur="4s" begin="-1s" repeatCount="indefinite"><mpath href="#flowH"/></animateMotion></circle>
+                <circle r="6"><animateMotion dur="4s" begin="-2s" repeatCount="indefinite"><mpath href="#flowH"/></animateMotion></circle>
+                <circle r="4"><animateMotion dur="4s" begin="-3s" repeatCount="indefinite"><mpath href="#flowH"/></animateMotion></circle>
+              </g>
+              <g class="viz-nodes">
+                <g transform="translate(70 90)"><circle r="34"/><text class="ico" y="10">📡</text><text class="lbl" y="64">Twitch API</text><text class="sub" y="86">Helix</text></g>
+                <g transform="translate(213 90)"><circle r="34"/><text class="ico" y="10">🐍</text><text class="lbl" y="64">Producer</text><text class="sub" y="86">Python</text></g>
+                <g transform="translate(356 90)"><circle r="34"/><text class="ico" y="10">📨</text><text class="lbl" y="64">Redpanda</text><text class="sub" y="86">Kafka API</text></g>
+                <g transform="translate(499 90)"><circle r="34"/><text class="ico" y="10">⚙️</text><text class="lbl" y="64">Consumer</text><text class="sub" y="86">exactly-once</text></g>
+                <g transform="translate(642 90)"><circle r="34"/><text class="ico" y="10">🐘</text><text class="lbl" y="64">Postgres</text><text class="sub" y="86">warehouse</text></g>
+                <g transform="translate(785 90)"><circle r="34"/><text class="ico" y="10">🧱</text><text class="lbl" y="64">dbt</text><text class="sub" y="86">models + tests</text></g>
+                <g transform="translate(930 90)"><circle r="34"/><text class="ico" y="10">📊</text><text class="lbl" y="64">Streamlit</text><text class="sub" y="86">dashboard</text></g>
+              </g>
+            </svg>
+            <!-- phones: top to bottom -->
+            <svg class="viz-v" viewBox="0 0 320 600">
+              <defs><path id="flowV" d="M60,45 V555"/></defs>
+              <use href="#flowV" class="viz-line"/>
+              <g class="viz-packets" filter="url(#vizGlow)">
+                <circle r="6"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#flowV"/></animateMotion></circle>
+                <circle r="5"><animateMotion dur="4s" begin="-1.3s" repeatCount="indefinite"><mpath href="#flowV"/></animateMotion></circle>
+                <circle r="6"><animateMotion dur="4s" begin="-2.6s" repeatCount="indefinite"><mpath href="#flowV"/></animateMotion></circle>
+              </g>
+              <g class="viz-nodes viz-nodes-v">
+                <g transform="translate(60 45)"><circle r="30"/><text class="ico" y="9">📡</text><text class="lbl" x="50" y="-2">Twitch API</text><text class="sub" x="50" y="20">Helix, every 3 min</text></g>
+                <g transform="translate(60 130)"><circle r="30"/><text class="ico" y="9">🐍</text><text class="lbl" x="50" y="-2">Producer</text><text class="sub" x="50" y="20">Python</text></g>
+                <g transform="translate(60 215)"><circle r="30"/><text class="ico" y="9">📨</text><text class="lbl" x="50" y="-2">Redpanda</text><text class="sub" x="50" y="20">Kafka API</text></g>
+                <g transform="translate(60 300)"><circle r="30"/><text class="ico" y="9">⚙️</text><text class="lbl" x="50" y="-2">Consumer</text><text class="sub" x="50" y="20">exactly-once loading</text></g>
+                <g transform="translate(60 385)"><circle r="30"/><text class="ico" y="9">🐘</text><text class="lbl" x="50" y="-2">Postgres</text><text class="sub" x="50" y="20">warehouse</text></g>
+                <g transform="translate(60 470)"><circle r="30"/><text class="ico" y="9">🧱</text><text class="lbl" x="50" y="-2">dbt</text><text class="sub" x="50" y="20">models + tests</text></g>
+                <g transform="translate(60 555)"><circle r="30"/><text class="ico" y="9">📊</text><text class="lbl" x="50" y="-2">Streamlit</text><text class="sub" x="50" y="20">live dashboard</text></g>
+              </g>
+            </svg>
+          </div>
+          <div class="project-body">
+            <p class="date">Nov 2026 <span class="updated" data-repo="Joop29/twitch-pulse"></span></p>
+            <h3>Twitch Pulse <span class="pill-featured">★ Featured · Solo project</span></h3>
+            <p>A real-time streaming data pipeline that tracks what the world is watching on Twitch. Every
+            3 minutes it snapshots every live stream with 25+ viewers, pushes each one through Kafka, loads it
+            into a Postgres warehouse, models it with dbt, and serves a live Streamlit dashboard, with data
+            arriving about 15 seconds after it leaves Twitch.</p>
+            <ul class="highlights">
+              <li><strong>Detects raids Twitch's API doesn't expose</strong>, inferring who sent their audience to whom from viewer movements with a signal-to-noise filter</li>
+              <li><strong>Exactly-once loading:</strong> idempotent Kafka producer, offsets committed only after the Postgres transaction, and a dead-letter topic for bad messages</li>
+              <li><strong>Built for messy reality:</strong> rate-limit aware API client, token refresh, retries with backoff, and de-duplication across pages</li>
+              <li><strong>Tested end to end:</strong> 28 Python unit tests, dbt unit and data tests, and GitHub Actions CI that runs the full dbt build</li>
+            </ul>
+            <ul class="chips">
+              <li><b>~5,000</b> live channels per snapshot</li>
+              <li><b>3 min</b> polling + on-demand refresh</li>
+              <li><b>~15 s</b> Twitch → dashboard</li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>Kafka (Redpanda)</li><li>PostgreSQL</li><li>dbt</li><li>Streamlit</li><li>Docker</li><li>GitHub Actions</li></ul>
+            <div class="links">
+              <a href="https://github.com/Joop29/twitch-pulse" class="link" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://github.com/Joop29/twitch-pulse/actions/workflows/ci.yml" class="ci-badge" target="_blank" rel="noopener">
+                <img src="https://github.com/Joop29/twitch-pulse/actions/workflows/ci.yml/badge.svg" alt="CI status" height="20" loading="lazy">
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project" data-cat="fullstack">
           <div class="thumb thumb-library" aria-hidden="true">
             <svg viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <rect x="22" y="18" width="14" height="46" rx="2"/><rect x="40" y="12" width="14" height="52" rx="2"/>
               <path d="M60 22 l12 -4 l12 44 l-12 4z"/><path d="M14 66 h92"/></g></svg>
           </div>
           <div class="project-body">
-            <p class="date">Jan 2024 – Apr 2024</p>
+            <p class="date">Jan 2024 – Apr 2024 <span class="updated" data-repo="Joop29/SanskritLibraryManagementSystem"></span></p>
             <h3>Sanskrit Library Management System</h3>
             <p>The world's first mobile Sanskrit library management system, giving elementary students across
             the Greater Toronto Area access to reading materials. A full-stack React and MongoDB app that tracks
@@ -194,14 +279,14 @@
           </div>
         </article>
 
-        <article class="card project">
+        <article class="card project" data-cat="mobile">
           <div class="thumb thumb-fitness" aria-hidden="true">
             <svg viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <rect x="40" y="8" width="40" height="66" rx="7"/><path d="M54 66 h12"/>
               <path d="M46 42 h8 l4 -10 l6 20 l4 -10 h6"/></g></svg>
           </div>
           <div class="project-body">
-            <p class="date">Oct 2025 – Dec 2025</p>
+            <p class="date">Oct 2025 – Dec 2025 <span class="updated" data-repo="Joop29/SmartFitMotionTracker"></span></p>
             <h3>SmartFit Motion Tracker</h3>
             <p>A team-built Android fitness app that records movement and walks with a live step counter,
             logs workouts with full CRUD on Cloud Firestore, and shows location and fitness stats on a
@@ -214,6 +299,65 @@
         </article>
 
       </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey" class="section reveal">
+      <h2 class="section-title"><span>✦</span> Journey</h2>
+      <ol class="timeline">
+        <li class="t-item t-project">
+          <span class="t-dot" aria-hidden="true">🚀</span>
+          <div class="card t-card">
+            <p class="t-when">Nov 2026</p>
+            <h3>Built Twitch Pulse</h3>
+            <p>Designed and shipped a real-time Kafka → Postgres → dbt streaming pipeline on my own.</p>
+          </div>
+        </li>
+        <li class="t-item t-edu">
+          <span class="t-dot" aria-hidden="true">🎓</span>
+          <div class="card t-card">
+            <p class="t-when">Sep 2026 – Apr 2028 (expected)</p>
+            <h3>Honours BCS, Data Engineering</h3>
+            <p class="t-where">Sheridan College · Oakville, ON</p>
+          </div>
+        </li>
+        <li class="t-item t-work">
+          <span class="t-dot" aria-hidden="true">💼</span>
+          <div class="card t-card">
+            <p class="t-when">Jul 2025 – Dec 2025</p>
+            <h3>Sales Associate</h3>
+            <p class="t-where">Uniqlo Canada · Mississauga, ON</p>
+            <p>Hit daily sales targets as a team and processed orders and returns with high accuracy.</p>
+          </div>
+        </li>
+        <li class="t-item t-work">
+          <span class="t-dot" aria-hidden="true">💼</span>
+          <div class="card t-card">
+            <p class="t-when">Sep 2024 – Jan 2025</p>
+            <h3>Computerized Notetaker</h3>
+            <p class="t-where">George Brown College · Toronto, ON</p>
+            <p>Delivered accurate class notes within 24 hours, tailored to each student.</p>
+          </div>
+        </li>
+        <li class="t-item t-edu">
+          <span class="t-dot" aria-hidden="true">🎓</span>
+          <div class="card t-card">
+            <p class="t-when">Sep 2021 – Dec 2025</p>
+            <h3>Advanced Diploma, Information Systems Engineering</h3>
+            <p class="t-where">Sheridan College · Oakville, ON</p>
+            <p>Data warehouse design, big data processing, data integration and streaming, machine learning.</p>
+          </div>
+        </li>
+        <li class="t-item t-work">
+          <span class="t-dot" aria-hidden="true">💼</span>
+          <div class="card t-card">
+            <p class="t-when">Mar 2018 – Aug 2021</p>
+            <h3>Supervisor</h3>
+            <p class="t-where">Bulk Barn · Oakville, ON</p>
+            <p>Ran store flow, stock receiving and daily cash reconciliation.</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <!-- RESUME -->

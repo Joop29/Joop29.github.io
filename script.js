@@ -42,7 +42,60 @@
 
   /* ---------- Pause SVG packet motion for reduced motion ---------- */
   const logo = document.querySelector(".logo");
-  if (reduceMotion && logo && logo.pauseAnimations) logo.pauseAnimations();
+  if (reduceMotion) document.querySelectorAll("svg").forEach((s) => s.pauseAnimations && s.pauseAnimations());
+
+  /* ---------- Project filters ---------- */
+  const filterBtns = document.querySelectorAll(".filter");
+  const projectCards = document.querySelectorAll(".project[data-cat]");
+  filterBtns.forEach((b) => b.addEventListener("click", () => {
+    const f = b.dataset.filter;
+    filterBtns.forEach((x) => {
+      x.classList.toggle("active", x === b);
+      x.setAttribute("aria-pressed", String(x === b));
+    });
+    projectCards.forEach((card) => {
+      const show = f === "all" || card.dataset.cat === f;
+      card.classList.toggle("hide", !show);
+      card.classList.remove("pop");
+      if (show && !reduceMotion) { void card.offsetWidth; card.classList.add("pop"); }
+    });
+  }));
+
+  /* ---------- "Updated X ago" from the GitHub API ---------- */
+  function ago(iso) {
+    const s = (Date.now() - new Date(iso).getTime()) / 1000;
+    const units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+    for (const [u, sec] of units) {
+      const n = Math.floor(s / sec);
+      if (n >= 1) return `${n} ${u}${n > 1 ? "s" : ""} ago`;
+    }
+    return "just now";
+  }
+  document.querySelectorAll(".updated[data-repo]").forEach(async (el) => {
+    const repo = el.dataset.repo, key = "pushed:" + repo;
+    let pushed = null;
+    try { pushed = sessionStorage.getItem(key); } catch (e) {}
+    if (!pushed) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}`, { headers: { Accept: "application/vnd.github+json" } });
+        if (!res.ok) return;                       // rate-limited or offline: just leave it blank
+        pushed = (await res.json()).pushed_at;
+        try { sessionStorage.setItem(key, pushed); } catch (e) {}
+      } catch (e) { return; }
+    }
+    if (pushed) { el.textContent = "· updated " + ago(pushed); el.title = new Date(pushed).toLocaleString(); }
+  });
+
+  /* ---------- Timeline items reveal one by one ---------- */
+  const tItems = document.querySelectorAll(".t-item");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const tio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); tio.unobserve(en.target); } });
+    }, { threshold: 0.2 });
+    tItems.forEach((el) => tio.observe(el));
+  } else {
+    tItems.forEach((el) => el.classList.add("visible"));
+  }
 
   /* ---------- Count-up numbers ---------- */
   function countUp(el) {
@@ -79,7 +132,7 @@
   const phrases = [
     "I turn data into dependable systems",
     "I design databases that scale",
-    "I build pipelines that flow",
+    "I stream live Twitch data through Kafka ⚡",
     "I ship apps people actually use",
     "Looking for a data engineering co-op ✦"
   ];
@@ -286,6 +339,7 @@
   const facts = [
     "Fun fact: I spent 3+ years as a supervisor at Bulk Barn 🛒",
     "Fun fact: I helped build the world's first mobile Sanskrit library system 📚",
+    "Fun fact: my Twitch Pulse pipeline can spot raids even though Twitch's API never reports them 🕵️",
     "Fun fact: blue and orange are my favourite colours 💙🧡",
     "Fun fact: I can't resist a well-designed database schema 🗄️"
   ];
