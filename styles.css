@@ -169,6 +169,7 @@ main { position: relative; z-index: 1; }
 .project-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
 .project h3 { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.4rem; line-height: 1.25; margin-bottom: 10px; }
 .project p { color: var(--ink-soft); flex: 1; }
+.project p.date { flex: none; font-size: .85rem; font-weight: 700; color: var(--pink-deep); letter-spacing: .5px; margin-bottom: 4px; }
 .tags { margin: 16px 0; }
 .tags li { padding: 4px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; background: var(--butter); }
 .link { font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--pink); }
