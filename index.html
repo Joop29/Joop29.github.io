@@ -9,8 +9,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Montserrat:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#1d438f">
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Menu button + overlay -->
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -98,6 +101,8 @@
       </text>
     </svg>
 
+    <p class="typer" aria-live="off"><span id="typer">I turn data into dependable systems</span><span class="caret" aria-hidden="true"></span></p>
+
     <div class="hero-cta">
       <a class="btn" href="#projects">View Projects</a>
       <a class="btn btn-ghost" href="#resume">Resume</a>
@@ -106,6 +111,7 @@
     <div class="clouds" aria-hidden="true">
       <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
     </div>
+    <a class="scroll-hint" href="#about" aria-label="Scroll to About">⌄</a>
   </header>
 
   <main>
@@ -113,7 +119,7 @@
     <section id="about" class="section reveal">
       <h2 class="section-title"><span>✦</span> About Me</h2>
       <div class="card about">
-        <div class="avatar" aria-hidden="true">JS</div>
+        <button class="avatar" id="avatar" type="button" aria-label="Jeff Su initials (try clicking me)">JS</button>
         <div>
           <p>Hi, I'm <strong>Jeff Su</strong> — an Honours Bachelor of Computer Science (Data Engineering)
           student at Sheridan College, with an Advanced Diploma in Information Systems Engineering. I build
@@ -123,6 +129,17 @@
           communication, attention to detail and dependable teamwork. I'm looking for a
           <strong>data engineering or software development co-op</strong>.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section id="numbers" class="section reveal" aria-label="By the numbers">
+      <h2 class="section-title"><span>✦</span> By the Numbers</h2>
+      <div class="stats">
+        <div class="card stat"><span class="num" data-count="10">10</span><span class="label">programming languages</span></div>
+        <div class="card stat"><span class="num" data-count="4">4</span><span class="label">databases used</span></div>
+        <div class="card stat"><span class="num" data-count="2">2</span><span class="label">team apps shipped</span></div>
+        <div class="card stat"><span class="num" data-count="7" data-suffix="+">7+</span><span class="label">years of work experience</span></div>
       </div>
     </section>
 
@@ -224,6 +241,7 @@
 
   <footer class="footer">
     <p>✦ Made by Jeff Su · <span id="year"></span> ✦</p>
+    <p class="secret">psst… there are a few secrets hidden on this page ✦</p>
   </footer>
 
   <script src="script.js"></script>
